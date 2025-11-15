@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@vapi-ai/server-sdk": "^0.10.2"
+  }
+}

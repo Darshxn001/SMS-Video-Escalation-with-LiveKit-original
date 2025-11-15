@@ -1,0 +1,143 @@
+.agent-room {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+.agent-room.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.agent-room.error h2 {
+  color: #dc3545;
+  margin-bottom: 10px;
+}
+
+.agent-room.error button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.room-header {
+  background: white;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.room-info h2 {
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 1.4em;
+}
+
+.room-info p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95em;
+}
+
+.recording-status {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.status-indicator {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.status-indicator.recording {
+  background: #dc3545;
+  color: white;
+}
+
+.status-indicator.stopped {
+  background: #6c757d;
+  color: white;
+}
+
+.leave-button {
+  padding: 10px 20px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.leave-button:hover {
+  background: #c82333;
+}
+
+.video-container {
+  flex: 1;
+  padding: 20px;
+  background: #000;
+}
+
+.video-room {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.call-summary {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  z-index: 1000;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+.call-summary h3 {
+  color: #28a745;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+}
+
+.summary-details {
+  text-align: left;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.summary-details p {
+  margin: 8px 0;
+  color: #333;
+}
+
+.redirect-message {
+  color: #6c757d;
+  font-style: italic;
+  margin-top: 15px;
+}

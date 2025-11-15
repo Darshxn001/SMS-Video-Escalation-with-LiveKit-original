@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Call Ended</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 15px;
+        }
+        h1 {
+            color: #00adb5;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            background: #00adb5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button.secondary {
+            background: #ff8800;
+        }
+        .info {
+            background: #16213e;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📞 Call Ended</h1>
+        <p style="font-size: 18px;">Thank you for using our video support service.</p>
+        
+        <div class="info">
+            <p><strong>Need more help?</strong></p>
+            <p>Text <strong>HELP</strong> to our support number to start a new video call.</p>
+        </div>
+
+        <div>
+            <button class="secondary" onclick="window.close()">Close Window</button>
+            <button onclick="window.location.href = 'http://localhost:3000/test/simulate-sms'">Start New Call</button>
+        </div>
+    </div>
+</body>
+</html>

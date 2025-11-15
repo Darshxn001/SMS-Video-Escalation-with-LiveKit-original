@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LiveKit Connection Test</title>
+    <style>
+        body { font-family: Arial; background: #1a1a1a; color: white; padding: 40px; }
+        .info { background: #2a2a2a; padding: 20px; margin: 10px 0; border-radius: 10px; }
+        .success { background: #00adb5; }
+        .error { background: #ff4444; }
+        .warning { background: #ff8800; }
+        button { padding: 10px 20px; margin: 5px; background: #00adb5; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        pre { background: #1a1a1a; padding: 10px; border-radius: 5px; overflow-x: auto; }
+        .url-test { display: flex; justify-content: space-between; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>🔧 LiveKit Connection Test</h1>
+    
+    <div class="info">
+        <h3>Test 1: WebSocket URL Discovery</h3>
+        <button onclick="testWSUrls()">Test All WebSocket URLs</button>
+        <div id="ws-urls-result">Click the button to test</div>
+    </div>
+
+    <div class="info">
+        <h3>Test 2: Backend LiveKit API</h3>
+        <button onclick="testBackendAPI()">Test Backend API</button>
+        <div id="api-result">Click the button to test</div>
+    </div>
+
+    <div class="info">
+        <h3>Test 3: Environment Check</h3>
+        <button onclick="checkEnvironment()">Check Environment</button>
+        <div id="env-result">Click the button to test</div>
+    </div>
+
+    <div class="info warning">
+        <h3>⚠️ Important Note</h3>
+        <p>If tests show "Unexpected token '<'" errors, it means the API endpoints are not defined in your server.js file.</p>
+        <p>Make sure you've added the new endpoints to your server.js and restarted the server.</p>
+    </div>
+
+    <script>
+        async function testWSUrls() {
+            const resultDiv = document.getElementById('ws-urls-result');
+            resultDiv.innerHTML = '🔄 Testing WebSocket URLs...';
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/test-ws-urls');
+                
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    resultDiv.innerHTML = `❌ Endpoint returned HTML instead of JSON.<br>
+                                           This means <code>/api/test-ws-urls</code> is not defined in server.js.<br>
+                                           <strong>Response:</strong> <pre>${text.substring(0, 200)}...</pre>`;
+                    return;
+                }
+                
+                const data = await response.json();
+                
+                if (!data.success) {
+                    resultDiv.innerHTML = `❌ Test failed: ${data.error}`;
+                    return;
+                }
+                
+                let html = '<h4>WebSocket URL Test Results:</h4>';
+                data.results.forEach(result => {
+                    html += `<div class="url-test">
+                        <span>${result.url}</span>
+                        <span style="color: ${result.status.includes('✅') ? '#00ff00' : '#ff4444'}">${result.status}</span>
+                    </div>`;
+                    if (result.error) {
+                        html += `<div style="color: #ff8800; font-size: 12px; margin-left: 20px;">${result.error}</div>`;
+                    }
+                });
+                
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Failed to test WebSocket URLs: ${error.message}<br>
+                                       This usually means the endpoint <code>/api/test-ws-urls</code> is not defined in server.js.`;
+            }
+        }
+
+        async function testBackendAPI() {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = '🔄 Testing backend API...';
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/test-livekit-connection');
+                
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    resultDiv.innerHTML = `❌ Endpoint returned HTML instead of JSON.<br>
+                                           This means <code>/api/test-livekit-connection</code> is not defined in server.js.<br>
+                                           <strong>Response:</strong> <pre>${text.substring(0, 200)}...</pre>`;
+                    return;
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `✅ Backend API test passed!<br>
+                                           <strong>Rooms Found:</strong> ${data.roomsCount}<br>
+                                           <strong>WebSocket URL:</strong> ${data.wsUrl}<br>
+                                           <strong>API Key:</strong> ${data.apiKey}<br>
+                                           <strong>API Secret:</strong> ${data.apiSecret}`;
+                } else {
+                    resultDiv.innerHTML = `❌ Backend API test failed:<br>
+                                           <strong>Error:</strong> ${data.error}<br>
+                                           <strong>Details:</strong> ${data.details}<br>
+                                           <strong>API Key:</strong> ${data.apiKey}<br>
+                                           <strong>API Secret:</strong> ${data.apiSecret}`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Backend API error: ${error.message}<br>
+                                       This means the endpoint <code>/api/test-livekit-connection</code> is not defined in server.js.`;
+            }
+        }
+
+        async function checkEnvironment() {
+            const resultDiv = document.getElementById('env-result');
+            resultDiv.innerHTML = '🔄 Checking environment...';
+            
+            try {
+                const response = await fetch('http://localhost:3000/health');
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `✅ Environment check passed!<br>
+                                       <strong>Server:</strong> ${data.status}<br>
+                                       <strong>LiveKit:</strong> ${data.services.livekit ? '✅ Connected' : '❌ Disconnected'}<br>
+                                       <strong>Supabase:</strong> ${data.services.supabase ? '✅ Connected' : '❌ Disconnected'}<br>
+                                       <strong>Plivo:</strong> ${data.services.plivo ? '✅ Connected' : '❌ Disconnected'}<br>
+                                       <strong>WebSocket URL:</strong> ${data.livekit.wsUrl}`;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Environment check failed: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
